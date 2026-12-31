@@ -75,7 +75,22 @@ if (horizontalGrid && verticalGrid) {
         body.className = "video-card-body";
         const title = document.createElement("strong");
         title.className = "video-title";
-        title.textContent = video.title;
+        const titleText = String(video.title || "");
+        if (format === "vertical") {
+          const labelMatch = titleText.match(/^\s*(【[^】]*】)\s*/);
+          const label = document.createElement("span");
+          label.className = "video-label";
+          label.textContent = labelMatch ? labelMatch[1] : "";
+          const description = document.createElement("span");
+          description.className = "video-title-text";
+          const plainTitle = titleText.replace(/^\s*【[^】]*】\s*/, "");
+          description.textContent = Array.from(plainTitle).length > 7
+            ? Array.from(plainTitle).slice(0, 7).join("") + "…"
+            : plainTitle;
+          title.append(label, description);
+        } else {
+          title.textContent = titleText;
+        }
         const date = document.createElement("time");
         date.className = "video-date";
         date.dateTime = video.published;
