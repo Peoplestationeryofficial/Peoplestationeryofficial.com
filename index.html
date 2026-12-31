@@ -19,15 +19,10 @@
     </a>
     <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="primary-navigation">☰</button>
     <nav class="nav" id="primary-navigation" aria-label="メインナビゲーション">
-      <a href="#home">HOME</a>
-      <a href="#profile">PROFILE</a>
-      <a href="#youtube">YOUTUBE</a>
-      <a href="#collection">COLLECTION</a>
-      <a href="#activity">ACTIVITY</a>
-      <a class="nav-contact" href="#contact">CONTACT ↗</a>
+      <a href="#home">HOME</a><a href="#profile">PROFILE</a><a href="#youtube">YOUTUBE</a>
+      <a href="#collection">COLLECTION</a><a href="#activity">ACTIVITY</a><a class="nav-contact" href="#contact">CONTACT ↗</a>
     </nav>
   </header>
-
   <main>
     <section class="hero" id="home">
       <div class="hero-copy">
@@ -41,40 +36,30 @@
         </div>
       </div>
       <div class="hero-art" aria-label="青と白を基調とした筆記具の抽象イラスト">
-        <div class="art-disc"></div>
-        <div class="pencil"></div>
-        <div class="pencil p2"></div>
-        <div class="art-ring">WRITE<br>YOUR<br>STORY</div>
-        <div class="art-caption">TOOLS FOR EVERYDAY IDEAS</div>
+        <div class="art-disc"></div><div class="pencil"></div><div class="pencil p2"></div>
+        <div class="art-ring">WRITE<br>YOUR<br>STORY</div><div class="art-caption">TOOLS FOR EVERYDAY IDEAS</div>
       </div>
       <div class="scroll-note">SCROLL TO DISCOVER</div>
     </section>
-
     <section class="section profile" id="profile">
       <div class="profile-visual reveal" aria-hidden="true"><div class="profile-stamp">PEOPLE<br>STATIONERY</div></div>
       <div class="profile-copy reveal">
-        <p class="section-kicker">01 / PROFILE</p>
-        <h2 class="section-title">人文房具について <span>About</span></h2>
+        <p class="section-kicker">01 / PROFILE</p><h2 class="section-title">人文房具について <span>About</span></h2>
         <h3>文房具の「好き」を、<br>もっと多くの人へ。</h3>
         <p>シャープペンシルや筆記具を中心に、文房具の情報・使う楽しさ・集める面白さを発信しています。日々の発見を動画やウェブを通して紹介していきます。</p>
         <a class="text-link" href="#activity">活動を見る <span>→</span></a>
       </div>
     </section>
-
     <section class="section youtube-section" id="youtube">
       <div class="section-heading reveal">
         <div><p class="section-kicker">02 / YOUTUBE</p><h2 class="section-title">最新の動画 <span>Video</span></h2></div>
         <p class="section-intro">文房具の紹介や購入品、気になる話題など。<br>動画で文房具の魅力をお届けします。</p>
       </div>
-      <div class="video-grid reveal">
-        <div class="video-status">
-          <strong>動画一覧は準備中です。</strong>
-          チャンネル情報との連携が完了すると、最新動画を4本表示します。
-        </div>
+      <div class="video-grid reveal" id="video-grid" aria-live="polite">
+        <div class="video-status"><strong>最新動画を読み込んでいます。</strong>しばらくお待ちください。</div>
       </div>
-      <div class="video-more"><a class="button button-outline" href="https://www.youtube.com/@そこら辺にいるただの人-Zzz" target="_blank" rel="noopener noreferrer">チャンネルで動画を見る <span>↗</span></a></div>
+      <div class="video-more"><a class="button button-outline" href="https://www.youtube.com/@そこら辺にいるただの人-Zzz/videos" target="_blank" rel="noopener noreferrer">もっと見る <span>↗</span></a></div>
     </section>
-
     <section class="section" id="collection">
       <div class="section-heading reveal">
         <div><p class="section-kicker">03 / COLLECTION</p><h2 class="section-title">文房具の世界 <span>Collection</span></h2></div>
@@ -86,21 +71,16 @@
         <article class="collection-card"><small>03 / DAILY FAVORITES</small><strong>お気に入り</strong></article>
       </div>
     </section>
-
     <section class="section activity" id="activity">
-      <div class="section-heading reveal">
-        <div><p class="section-kicker">04 / ACTIVITY</p><h2 class="section-title">活動・発信 <span>Activity</span></h2></div>
-      </div>
+      <div class="section-heading reveal"><div><p class="section-kicker">04 / ACTIVITY</p><h2 class="section-title">活動・発信 <span>Activity</span></h2></div></div>
       <div class="activity-list reveal">
         <article class="activity-item"><small>01 / VIDEO</small><h3>YouTube</h3><p>文房具の情報や購入品などを動画で紹介。</p></article>
         <article class="activity-item"><small>02 / SOCIAL</small><h3>Social Media</h3><p>SNSでも文房具に関する情報を発信。</p></article>
         <article class="activity-item"><small>03 / WEB</small><h3>Web Projects</h3><p>ウェブサイトを通じて、活動や情報を整理してお届けします。</p></article>
       </div>
     </section>
-
     <section class="section contact" id="contact">
-      <p class="section-kicker">05 / CONTACT</p>
-      <h2 class="section-title">つながる <span>Connect</span></h2>
+      <p class="section-kicker">05 / CONTACT</p><h2 class="section-title">つながる <span>Connect</span></h2>
       <p>最新の投稿や活動のお知らせは、各SNSからご覧いただけます。</p>
       <div class="contact-links">
         <a href="https://www.youtube.com/@そこら辺にいるただの人-Zzz" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
@@ -109,10 +89,6 @@
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <strong>人文房具 / PEOPLE STATIONERY</strong>
-    <span>© <span data-current-year>2026</span> PEOPLE STATIONERY. ALL RIGHTS RESERVED.</span>
-  </footer>
+  <footer class="footer"><strong>人文房具 / PEOPLE STATIONERY</strong><span>© <span data-current-year>2026</span> PEOPLE STATIONERY. ALL RIGHTS RESERVED.</span></footer>
 </body>
 </html>
