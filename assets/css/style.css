@@ -349,3 +349,16 @@ body::before {
   font-size: 12px;
   line-height: 1.7;
 }
+
+
+/* Keep vertical-video text completely outside the 9:16 thumbnail frame */
+.video-card--vertical {
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+.video-card--vertical .video-card-body {
+  min-height: 0;
+  padding: 10px 0 0;
+  background: transparent;
+}
