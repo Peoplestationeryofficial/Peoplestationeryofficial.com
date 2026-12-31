@@ -571,8 +571,8 @@ body::before {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  min-width: 112px;
-  padding: 10px 16px;
+  min-width: 76px;
+  padding: 10px 12px;
   border: 1px solid rgba(198,165,104,.65);
   border-radius: 999px;
   color: #c6a568;
