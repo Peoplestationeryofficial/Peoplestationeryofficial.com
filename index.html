@@ -14,13 +14,9 @@
       const nav = performance.getEntriesByType("navigation")[0];
       if (nav && nav.type === "reload") {
         if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-        const goTop = () => window.scrollTo(0, 0);
         window.addEventListener("pageshow", () => {
-          goTop();
           requestAnimationFrame(() => {
-            goTop();
-            setTimeout(goTop, 80);
-            setTimeout(goTop, 300);
+            window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
           });
         });
       }
