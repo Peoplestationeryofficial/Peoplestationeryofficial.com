@@ -324,3 +324,9 @@ body {
 body::before {
   content: none;
 }
+
+
+/* Prevent browser scroll anchoring from restoring a lower visual position on reload */
+html, body {
+  overflow-anchor: none;
+}
