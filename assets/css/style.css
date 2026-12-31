@@ -329,3 +329,23 @@ body::before {
   content: none;
 }
 
+
+
+/* Vertical video title: bracket label above, short title below */
+.video-card--vertical .video-title {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  -webkit-line-clamp: unset;
+}
+.video-card--vertical .video-label {
+  color: #c6a568;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: .04em;
+}
+.video-card--vertical .video-title-text {
+  color: #f2f4f7;
+  font-size: 12px;
+  line-height: 1.7;
+}
