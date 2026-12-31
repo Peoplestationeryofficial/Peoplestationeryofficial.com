@@ -82,7 +82,12 @@ if (latestVideoGrid) {
           year: "numeric", month: "numeric", day: "numeric"
         });
         body.append(title, date);
-        card.append(image, body);
+        const isShorts = String(video.url || "").includes("/shorts/");
+        if (isShorts) {
+          card.append(image);
+        } else {
+          card.append(image, body);
+        }
         return card;
       };
 
