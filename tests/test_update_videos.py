@@ -17,14 +17,14 @@ def make_item(video_id, title, published):
 class ExtractVideosTests(unittest.TestCase):
     def test_extracts_latest_four_in_source_order(self):
         items = [
-            make_item(f"abcdefgh{i:02d}", f"Video {i}", "2026-12-30T09:00:00Z")
+            make_item(f"abcdefghi{i:02d}", f"Video {i}", "2026-12-30T09:00:00Z")
             for i in range(6)
         ]
         videos = extract_videos({"items": items})
         self.assertEqual(len(videos), 4)
         self.assertEqual(videos[0]["title"], "Video 0")
-        self.assertEqual(videos[0]["url"], "https://www.youtube.com/watch?v=abcdefgh00")
-        self.assertEqual(videos[0]["thumbnail"], "https://img.example/abcdefgh00.jpg")
+        self.assertEqual(videos[0]["url"], "https://www.youtube.com/watch?v=abcdefghi00")
+        self.assertEqual(videos[0]["thumbnail"], "https://img.example/abcdefghi00.jpg")
 
     def test_skips_invalid_and_duplicate_items(self):
         good = make_item("abcdefghijk", "Good", "2026-12-30T09:00:00Z")
