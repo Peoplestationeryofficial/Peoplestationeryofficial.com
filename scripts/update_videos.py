@@ -18,11 +18,6 @@ API_BASE = "https://www.googleapis.com/youtube/v3"
 OUTPUT = Path("data/videos.json")
 VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 
-# YouTube Data API v3 does not expose the actual frame aspect ratio.
-# Add IDs of vertical videos here; all other uploads are displayed as horizontal.
-VERTICAL_VIDEO_IDS: set[str] = set()
-
-
 
 class YouTubeAPIError(RuntimeError):
     pass
@@ -82,7 +77,44 @@ def get_uploads_playlist_id(api_key: str) -> str:
     return playlist_id
 
 
-def extract_videos(payload: dict) -> list[dict]:
+def is_shorts_video(video_id: str) -> bool:
+    """Identify Shorts by checking whether YouTube redirects its Shorts URL.
+
+    A regular video normally redirects /shorts/<id> to /watch?v=<id>.
+    If YouTube cannot be reached or its response is ambiguous, fail closed:
+    keep the item as a regular video rather than mislabeling it as a Short.
+    """
+    shorts_url = f"https://www.youtube.com/shorts/{video_id}"
+    request = urllib.request.Request(
+        shorts_url,
+        headers={
+            "Accept": "text/html",
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/131.0.0.0 Safari/537.36"
+            ),
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            final_url = urllib.parse.urlparse(response.geturl())
+    except (urllib.error.URLError, TimeoutError) as exc:
+        print(
+            f"::warning::Shorts check unavailable for {video_id}; "
+            f"kept as regular video ({exc}).",
+            file=sys.stderr,
+        )
+        return False
+
+    expected_path = f"/shorts/{video_id}"
+    return (
+        final_url.hostname in {"www.youtube.com", "m.youtube.com"}
+        and final_url.path.rstrip("/") == expected_path
+    )
+
+
+def extract_videos(payload: dict, max_videos: int = 4) -> list[dict]:
     items = payload.get("items")
     if not isinstance(items, list):
         raise YouTubeAPIError("The playlist response has no items array")
@@ -125,7 +157,7 @@ def extract_videos(payload: dict) -> list[dict]:
             "format": "vertical" if is_short else "horizontal",
         })
         seen.add(video_id)
-        if len(videos) == 4:
+        if len(videos) >= max_videos:
             break
 
     if not videos:
@@ -176,11 +208,13 @@ def main() -> int:
             {
                 "part": "snippet,contentDetails",
                 "playlistId": playlist_id,
-                "maxResults": "10",
+                "maxResults": "50",
             },
             api_key,
         )
-        videos = extract_videos(payload)
+        # Keep a wider recent window so the site can select the newest Shorts,
+        # even when several regular uploads appear between them.
+        videos = extract_videos(payload, max_videos=50)
         write_atomically(videos)
     except YouTubeAPIError as exc:
         print(f"::error::{exc}", file=sys.stderr)
