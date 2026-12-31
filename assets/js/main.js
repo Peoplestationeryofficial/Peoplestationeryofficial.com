@@ -43,20 +43,8 @@ navigation?.querySelectorAll("a").forEach((link) => {
 const year = document.querySelector("[data-current-year]");
 if (year) year.textContent = new Date().getFullYear();
 
-const revealItems = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        currentObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  revealItems.forEach((item) => observer.observe(item));
-} else {
-  revealItems.forEach((item) => item.classList.add("is-visible"));
-}
+// 表示時の文字・セクションのフェード／スライド演出は使用しない。
+document.querySelectorAll(".reveal").forEach((item) => item.classList.add("is-visible"));
 
 // GitHub Actions が定期取得する data/videos.json を横動画・縦動画に分けて表示する。
 const horizontalGrid = document.querySelector("#horizontal-video-grid");
