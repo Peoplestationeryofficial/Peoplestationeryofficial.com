@@ -65,24 +65,14 @@ if (latestVideoGrid) {
         card.href = video.url;
         card.target = "_blank";
         card.rel = "noopener noreferrer";
+
         const image = document.createElement("img");
         image.className = "video-thumbnail";
         image.src = video.thumbnail;
         image.alt = "";
         image.loading = "lazy";
-        const body = document.createElement("div");
-        body.className = "video-card-body";
-        const title = document.createElement("strong");
-        title.className = "video-title";
-        title.textContent = String(video.title || "");
-        const date = document.createElement("time");
-        date.className = "video-date";
-        date.dateTime = video.published;
-        date.textContent = new Date(video.published).toLocaleDateString("ja-JP", {
-          year: "numeric", month: "numeric", day: "numeric"
-        });
-        body.append(title, date);
-        // 文字表示を一時停止し、全動画カードをサムネイルのみで表示する。
+
+        // 全動画をサムネイル画像だけで表示し、タイトル・投稿日は一時的に表示しない。
         card.append(image);
         return card;
       };
