@@ -400,3 +400,24 @@ body::before {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
+
+
+/* Shorts: thumbnail fills a portrait frame; title and date sit below it. */
+.video-card--vertical {
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+.video-card--vertical .video-thumbnail {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  margin: 0;
+  border: 1px solid rgba(198,165,104,.3);
+}
+.video-card--vertical .video-card-body {
+  min-height: 0;
+  padding: 12px 0 0;
+  background: transparent;
+}
