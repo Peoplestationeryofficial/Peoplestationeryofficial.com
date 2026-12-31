@@ -34,3 +34,11 @@ Run the standard-library tests with:
 ```sh
 python -m unittest discover -s tests -v
 ```
+
+## 横動画・縦動画の分類
+
+YouTube Data API v3 は動画の実際の縦横比を返さないため、縦動画は
+`scripts/update_videos.py` の `VERTICAL_VIDEO_IDS` に動画IDを登録して分類します。
+例: `VERTICAL_VIDEO_IDS: set[str] = {"abcdefghijk"}`
+それ以外の動画は横動画として表示されます。動画IDはYouTube URLの `v=` の後ろ、
+または `/shorts/` の後ろにある11文字です。
