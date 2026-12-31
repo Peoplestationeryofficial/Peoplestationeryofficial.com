@@ -68,9 +68,21 @@ if (latestVideoGrid) {
 
         const image = document.createElement("img");
         image.className = "video-thumbnail";
-        image.src = video.thumbnail;
+        const standardThumbnail = video.thumbnail;
+        const highResolutionThumbnail = standardThumbnail.replace(
+          "/hqdefault.jpg",
+          "/maxresdefault.jpg"
+        );
+        image.src = highResolutionThumbnail;
         image.alt = "";
         image.loading = "lazy";
+        // maxres版が用意されていない動画は元のサムネイルへ戻す。
+        if (highResolutionThumbnail !== standardThumbnail) {
+          image.onerror = () => {
+            image.onerror = null;
+            image.src = standardThumbnail;
+          };
+        }
 
         // 全動画をサムネイル画像だけで表示し、タイトル・投稿日は一時的に表示しない。
         card.append(image);
