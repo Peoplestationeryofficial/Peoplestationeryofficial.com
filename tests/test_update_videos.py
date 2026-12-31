@@ -25,6 +25,7 @@ class ExtractVideosTests(unittest.TestCase):
         self.assertEqual(videos[0]["title"], "Video 0")
         self.assertEqual(videos[0]["url"], "https://www.youtube.com/watch?v=abcdefghi00")
         self.assertEqual(videos[0]["thumbnail"], "https://img.example/abcdefghi00.jpg")
+        self.assertEqual(videos[0]["format"], "horizontal")
 
     def test_skips_invalid_and_duplicate_items(self):
         good = make_item("abcdefghijk", "Good", "2026-12-30T09:00:00Z")
