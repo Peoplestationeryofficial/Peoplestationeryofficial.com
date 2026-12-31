@@ -61,7 +61,7 @@ if (latestVideoGrid) {
 
       const createCard = (video) => {
         const card = document.createElement("a");
-        card.className = "video-card" + (String(video.url || "").includes("/shorts/") ? " video-card--vertical" : "");
+        card.className = "video-card";
         card.href = video.url;
         card.target = "_blank";
         card.rel = "noopener noreferrer";
@@ -82,12 +82,8 @@ if (latestVideoGrid) {
           year: "numeric", month: "numeric", day: "numeric"
         });
         body.append(title, date);
-        const isShorts = String(video.url || "").includes("/shorts/");
-        if (isShorts) {
-          card.append(image);
-        } else {
-          card.append(image, body);
-        }
+        // 文字表示を一時停止し、全動画カードをサムネイルのみで表示する。
+        card.append(image);
         return card;
       };
 
