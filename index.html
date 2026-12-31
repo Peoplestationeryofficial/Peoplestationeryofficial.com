@@ -8,20 +8,6 @@
   <title>人文房具 | PEOPLE STATIONERY</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <script>
-    (() => {
-      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-      const nav = performance.getEntriesByType("navigation")[0];
-      if (nav && nav.type === "reload") {
-        if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-        window.addEventListener("pageshow", () => {
-          requestAnimationFrame(() => {
-            window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-          });
-        });
-      }
-    })();
-  </script>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
 </head>
