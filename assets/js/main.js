@@ -94,7 +94,7 @@ if (latestVideoGrid) {
         .sort((a, b) =>
           new Date(b.published).getTime() - new Date(a.published).getTime()
         )
-        .slice(0, 4);
+        .slice(0, 8);
 
       if (latestShorts.length === 0) {
         latestVideoGrid.innerHTML = '<div class="video-status"><strong>Shortsを準備中です。</strong>Shortsの動画データが追加されると、ここに表示されます。</div>';
