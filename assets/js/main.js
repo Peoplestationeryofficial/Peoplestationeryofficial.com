@@ -46,10 +46,9 @@ if (year) year.textContent = new Date().getFullYear();
 // 表示時の文字・セクションのフェード／スライド演出は使用しない。
 document.querySelectorAll(".reveal").forEach((item) => item.classList.add("is-visible"));
 
-// GitHub Actions が定期取得する data/videos.json を横動画・縦動画に分けて表示する。
-const horizontalGrid = document.querySelector("#horizontal-video-grid");
-const verticalGrid = document.querySelector("#vertical-video-grid");
-if (horizontalGrid && verticalGrid) {
+// GitHub Actions が定期取得する data/videos.json を新しい順にまとめて表示する。
+const latestVideoGrid = document.querySelector("#latest-video-grid");
+if (latestVideoGrid) {
   fetch("data/videos.json", { cache: "no-store" })
     .then((response) => {
       if (!response.ok) throw new Error("動画データを取得できませんでした");
@@ -60,9 +59,9 @@ if (horizontalGrid && verticalGrid) {
         throw new Error("動画データがまだありません");
       }
 
-      const createCard = (video, format) => {
+      const createCard = (video) => {
         const card = document.createElement("a");
-        card.className = `video-card video-card--${format}`;
+        card.className = "video-card";
         card.href = video.url;
         card.target = "_blank";
         card.rel = "noopener noreferrer";
@@ -75,22 +74,7 @@ if (horizontalGrid && verticalGrid) {
         body.className = "video-card-body";
         const title = document.createElement("strong");
         title.className = "video-title";
-        const titleText = String(video.title || "");
-        if (format === "vertical") {
-          const labelMatch = titleText.match(/^\s*(【[^】]*】)\s*/);
-          const label = document.createElement("span");
-          label.className = "video-label";
-          label.textContent = labelMatch ? labelMatch[1] : "";
-          const description = document.createElement("span");
-          description.className = "video-title-text";
-          const plainTitle = titleText.replace(/^\s*【[^】]*】\s*/, "");
-          description.textContent = Array.from(plainTitle).length > 7
-            ? Array.from(plainTitle).slice(0, 7).join("") + "…"
-            : plainTitle;
-          title.append(label, description);
-        } else {
-          title.textContent = titleText;
-        }
+        title.textContent = String(video.title || "");
         const date = document.createElement("time");
         date.className = "video-date";
         date.dateTime = video.published;
@@ -102,22 +86,13 @@ if (horizontalGrid && verticalGrid) {
         return card;
       };
 
-      const isShorts = (video) =>
-        String(video.url || "").includes("/shorts/") ||
-        String(video.webpageUrl || "").includes("/shorts/") ||
-        String(video.link || "").includes("/shorts/");
-      const horizontal = videos.filter((video) => !isShorts(video));
-      const vertical = videos.filter(isShorts);
-      horizontalGrid.replaceChildren(...horizontal.slice(0, 4).map((video) => createCard(video, "horizontal")));
-      verticalGrid.replaceChildren(...vertical.slice(0, 4).map((video) => createCard(video, "vertical")));
-
-      if (!horizontal.length) horizontalGrid.innerHTML = '<div class="video-status"><strong>横動画はまだありません。</strong></div>';
-      if (!vertical.length) verticalGrid.innerHTML = '<div class="video-status"><strong>縦動画はまだありません。</strong></div>';
+      const latest = [...videos].sort((a, b) =>
+        new Date(b.published).getTime() - new Date(a.published).getTime()
+      );
+      latestVideoGrid.replaceChildren(...latest.slice(0, 4).map(createCard));
     })
     .catch(() => {
-      const message = '<div class="video-status"><strong>動画情報を準備中です。</strong>時間をおいて再度ご確認ください。</div>';
-      horizontalGrid.innerHTML = message;
-      verticalGrid.innerHTML = message;
+      latestVideoGrid.innerHTML = '<div class="video-status"><strong>動画情報を準備中です。</strong>時間をおいて再度ご確認ください。</div>';
     })
     .finally(finishReloadPositionRestore);
 } else {
