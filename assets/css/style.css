@@ -570,9 +570,9 @@ body::before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  min-width: 76px;
-  padding: 10px 12px;
+  gap: 8px;
+  min-width: 60px;
+  padding: 8px 10px;
   border: 1px solid rgba(198,165,104,.65);
   border-radius: 999px;
   color: #c6a568;
@@ -589,8 +589,5 @@ body::before {
   border-color: #c6a568;
 }
 .social-top-row > a b {
-  font-weight: 400;
-}
-  margin-left: 12px;
   font-weight: 400;
 }
