@@ -421,3 +421,13 @@ body::before {
   padding: 12px 0 0;
   background: transparent;
 }
+
+
+/* Temporary check: show every video thumbnail in a portrait frame. */
+.video-card .video-thumbnail {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  margin: 0;
+}
