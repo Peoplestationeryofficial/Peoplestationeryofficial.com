@@ -18,6 +18,11 @@ API_BASE = "https://www.googleapis.com/youtube/v3"
 OUTPUT = Path("data/videos.json")
 VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 
+# YouTube Data API v3 does not expose the actual frame aspect ratio.
+# Add IDs of vertical videos here; all other uploads are displayed as horizontal.
+VERTICAL_VIDEO_IDS: set[str] = set()
+
+
 
 class YouTubeAPIError(RuntimeError):
     pass
@@ -113,6 +118,7 @@ def extract_videos(payload: dict) -> list[dict]:
             "published": published,
             "url": f"https://www.youtube.com/watch?v={video_id}",
             "thumbnail": thumbnail,
+            "format": "vertical" if video_id in VERTICAL_VIDEO_IDS else "horizontal",
         })
         seen.add(video_id)
         if len(videos) == 4:
