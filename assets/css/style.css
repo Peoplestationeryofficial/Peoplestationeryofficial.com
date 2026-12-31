@@ -308,3 +308,19 @@ body::before {
   body { width: 50%; }
   body::before { background-size: 24px 24px; }
 }
+
+
+/* Keep the gold dot field in the outer gutters, not inside the page column */
+html {
+  min-height: 100%;
+  background-color: #0b1d32;
+  background-image: radial-gradient(circle, rgba(198,165,104,.82) 1.35px, transparent 1.6px);
+  background-size: 24px 24px;
+  background-attachment: scroll;
+}
+body {
+  background: #10243b;
+}
+body::before {
+  content: none;
+}
