@@ -47,11 +47,6 @@ button { font: inherit; }
 .art-disc { position: absolute; width: min(34vw, 430px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#fff 0%,#edf3f8 58%,#e3ebf3 100%); box-shadow: 0 30px 80px rgba(36,64,91,.10), inset 0 0 0 1px rgba(255,255,255,.9); }
 .art-disc::before,.art-disc::after { content: ""; position: absolute; inset: 12%; border: 1px solid rgba(66,103,145,.12); border-radius: 50%; }
 .art-disc::after { inset: 23%; border-color: rgba(185,154,98,.25); }
-.pencil { position: absolute; z-index: 2; width: 24px; height: 300px; border-radius: 5px 5px 3px 3px; transform: rotate(34deg); background: linear-gradient(90deg,#244664 0%,#426791 22%,#6f8eae 52%,#294d70 100%); box-shadow: 12px 18px 32px rgba(28,55,80,.2); }
-.pencil::before { content: ""; position: absolute; top: -24px; left: 0; width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-bottom: 25px solid #d6c6a5; }
-.pencil::after { content: ""; position: absolute; bottom: 13px; left: 0; width: 100%; height: 5px; background: rgba(255,255,255,.65); }
-.pencil.p2 { width: 17px; height: 245px; margin: 35px 0 0 110px; transform: rotate(48deg); background: linear-gradient(90deg,#d6dce2,#fff,#c6d1dc); }
-.pencil.p2::before { border-bottom-color: #c8b48e; }
 .art-ring { position: absolute; z-index: 3; width: 104px; height: 104px; display: grid; place-items: center; border: 1px solid rgba(185,154,98,.7); border-radius: 50%; color: var(--gold); background: rgba(255,255,255,.78); font-family: var(--serif); font-size: 12px; letter-spacing: .12em; transform: translate(135px,130px); }
 .art-caption { position: absolute; right: 2%; bottom: 7%; z-index: 3; color: #8b9aaa; font-family: var(--serif); font-size: 10px; letter-spacing: .2em; }
 .scroll-note { position: absolute; bottom: 28px; left: clamp(24px, 10vw, 150px); display: flex; align-items: center; gap: 13px; color: #8b98a7; font-size: 9px; letter-spacing: .22em; }
@@ -121,8 +116,6 @@ button { font: inherit; }
   .hero h1 { font-size: clamp(58px,17vw,88px); }
   .hero-art { min-height: 300px; margin: 18px -35px 0; transform: scale(.78); }
   .art-disc { width: 340px; }
-  .pencil { height: 235px; }
-  .pencil.p2 { height: 190px; }
   .scroll-note { left: 25px; }
   .section { padding: 76px 24px; }
   .section-heading { display: block; margin-bottom: 30px; }
