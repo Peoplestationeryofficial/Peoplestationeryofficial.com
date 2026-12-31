@@ -144,3 +144,11 @@ button { font: inherit; }
   *,*::before,*::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Latest YouTube videos */
+.video-card { min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e0e8ef; background: #fff; transition: transform .2s, box-shadow .2s; }
+.video-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(32,63,96,.10); }
+.video-thumbnail { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e8eef3; }
+.video-card-body { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 16px; }
+.video-title { display: -webkit-box; overflow: hidden; color: var(--ink); font-size: 12px; line-height: 1.8; font-weight: 700; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.video-date { margin-top: auto; color: #8b98a7; font-size: 10px; letter-spacing: .06em; }
