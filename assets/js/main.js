@@ -1,3 +1,29 @@
+// Reload時は、動画データの再描画後に直前のスクロール位置へ戻す。
+const reloadScrollKey = "people-stationery-reload-scroll-y";
+const navigationEntry = performance.getEntriesByType("navigation")[0];
+const isReload = navigationEntry?.type === "reload";
+const savedReloadScrollY = isReload ? sessionStorage.getItem(reloadScrollKey) : null;
+let reloadPageShown = false;
+let reloadLayoutReady = false;
+
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.addEventListener("pagehide", () => {
+  sessionStorage.setItem(reloadScrollKey, String(window.scrollY));
+});
+function finishReloadPositionRestore() {
+  reloadLayoutReady = true;
+  if (!reloadPageShown || savedReloadScrollY === null) return;
+  const y = Number(savedReloadScrollY);
+  sessionStorage.removeItem(reloadScrollKey);
+  if (Number.isFinite(y)) {
+    requestAnimationFrame(() => window.scrollTo({ top: y, left: 0, behavior: "instant" }));
+  }
+}
+window.addEventListener("pageshow", () => {
+  reloadPageShown = true;
+  if (reloadLayoutReady) finishReloadPositionRestore();
+});
+
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".nav");
 
@@ -85,5 +111,8 @@ if (horizontalGrid && verticalGrid) {
       const message = '<div class="video-status"><strong>動画情報を準備中です。</strong>時間をおいて再度ご確認ください。</div>';
       horizontalGrid.innerHTML = message;
       verticalGrid.innerHTML = message;
-    });
+    })
+    .finally(finishReloadPositionRestore);
+} else {
+  finishReloadPositionRestore();
 }
