@@ -155,6 +155,12 @@ button { font: inherit; }
 
 
 /* Separate horizontal and vertical YouTube video shelves */
+@media (min-width: 901px) {
+  .video-format-group--vertical { width: 50%; }
+}
+@media (max-width: 900px) {
+  .video-format-group--vertical { width: 100%; }
+}
 .video-format-group + .video-format-group { margin-top: 58px; }
 .video-format-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 19px; }
 .video-format-heading > span { color: var(--gold); font-family: var(--serif); font-size: 12px; letter-spacing: .12em; }
