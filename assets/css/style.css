@@ -503,3 +503,16 @@ body::before {
   background: rgba(198,165,104,.55);
   border-radius: 99px;
 }
+
+/* Smaller Shorts cards: four fit across the horizontal rail, with rounded thumbnails. */
+#latest-video-grid {
+  gap: 18px;
+}
+#latest-video-grid .video-card {
+  flex: 0 0 calc((100% - 54px) / 4);
+  width: calc((100% - 54px) / 4);
+}
+#latest-video-grid .video-card .video-thumbnail {
+  border-radius: 14px;
+  overflow: hidden;
+}
