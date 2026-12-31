@@ -473,3 +473,33 @@ body::before {
   aspect-ratio: 9 / 16 !important;
   object-fit: cover;
 }
+
+
+/* Horizontal swipe rail for up to four Shorts; preserve the current card size. */
+#latest-video-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 0 12px;
+}
+#latest-video-grid .video-card {
+  flex: 0 0 calc((100% - 18px) / 2);
+  width: calc((100% - 18px) / 2);
+  scroll-snap-align: start;
+}
+#latest-video-grid .video-status {
+  flex: 0 0 100%;
+}
+#latest-video-grid::-webkit-scrollbar {
+  height: 5px;
+}
+#latest-video-grid::-webkit-scrollbar-thumb {
+  background: rgba(198,165,104,.55);
+  border-radius: 99px;
+}
