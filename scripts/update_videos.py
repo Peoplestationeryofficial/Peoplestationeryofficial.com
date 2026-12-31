@@ -112,13 +112,17 @@ def extract_videos(payload: dict) -> list[dict]:
              if thumbnails.get(size, {}).get("url")),
             f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg",
         )
+        is_short = is_shorts_video(video_id)
         videos.append({
             "id": video_id,
             "title": title.strip(),
             "published": published,
-            "url": f"https://www.youtube.com/watch?v={video_id}",
+            "url": (
+                f"https://www.youtube.com/shorts/{video_id}"
+                if is_short else f"https://www.youtube.com/watch?v={video_id}"
+            ),
             "thumbnail": thumbnail,
-            "format": "vertical" if video_id in VERTICAL_VIDEO_IDS else "horizontal",
+            "format": "vertical" if is_short else "horizontal",
         })
         seen.add(video_id)
         if len(videos) == 4:
