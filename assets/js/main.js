@@ -32,9 +32,10 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }
 
-// GitHub Actions が定期取得する data/videos.json から最新4本を表示する。
-const videoGrid = document.querySelector("#video-grid");
-if (videoGrid) {
+// GitHub Actions が定期取得する data/videos.json を横動画・縦動画に分けて表示する。
+const horizontalGrid = document.querySelector("#horizontal-video-grid");
+const verticalGrid = document.querySelector("#vertical-video-grid");
+if (horizontalGrid && verticalGrid) {
   fetch("data/videos.json", { cache: "no-store" })
     .then((response) => {
       if (!response.ok) throw new Error("動画データを取得できませんでした");
@@ -44,9 +45,10 @@ if (videoGrid) {
       if (!Array.isArray(videos) || videos.length === 0) {
         throw new Error("動画データがまだありません");
       }
-      videoGrid.replaceChildren(...videos.slice(0, 4).map((video) => {
+
+      const createCard = (video, format) => {
         const card = document.createElement("a");
-        card.className = "video-card";
+        card.className = `video-card video-card--${format}`;
         card.href = video.url;
         card.target = "_blank";
         card.rel = "noopener noreferrer";
@@ -69,9 +71,19 @@ if (videoGrid) {
         body.append(title, date);
         card.append(image, body);
         return card;
-      }));
+      };
+
+      const horizontal = videos.filter((video) => video.format !== "vertical");
+      const vertical = videos.filter((video) => video.format === "vertical");
+      horizontalGrid.replaceChildren(...horizontal.slice(0, 4).map((video) => createCard(video, "horizontal")));
+      verticalGrid.replaceChildren(...vertical.slice(0, 4).map((video) => createCard(video, "vertical")));
+
+      if (!horizontal.length) horizontalGrid.innerHTML = '<div class="video-status"><strong>横動画はまだありません。</strong></div>';
+      if (!vertical.length) verticalGrid.innerHTML = '<div class="video-status"><strong>縦動画はまだありません。</strong></div>';
     })
     .catch(() => {
-      videoGrid.innerHTML = '<div class="video-status"><strong>動画情報を準備中です。</strong>時間をおいて再度ご確認ください。</div>';
+      const message = '<div class="video-status"><strong>動画情報を準備中です。</strong>時間をおいて再度ご確認ください。</div>';
+      horizontalGrid.innerHTML = message;
+      verticalGrid.innerHTML = message;
     });
 }
