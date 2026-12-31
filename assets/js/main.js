@@ -61,7 +61,7 @@ if (latestVideoGrid) {
 
       const createCard = (video) => {
         const card = document.createElement("a");
-        card.className = "video-card";
+        card.className = "video-card" + (String(video.url || "").includes("/shorts/") ? " video-card--vertical" : "");
         card.href = video.url;
         card.target = "_blank";
         card.rel = "noopener noreferrer";
