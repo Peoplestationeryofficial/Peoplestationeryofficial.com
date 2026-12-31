@@ -87,17 +87,3 @@ if (horizontalGrid && verticalGrid) {
       verticalGrid.innerHTML = message;
     });
 }
-// On a full page reload, start at the top instead of restoring the previous scroll position.
-if ("scrollRestoration" in history) {
-  history.scrollRestoration = "manual";
-}
-window.addEventListener("pageshow", () => {
-  const navigationEntry = performance.getEntriesByType("navigation")[0];
-  if (navigationEntry?.type === "reload") {
-    if (location.hash) {
-      history.replaceState(null, "", location.pathname + location.search);
-    }
-    window.scrollTo(0, 0);
-    requestAnimationFrame(() => window.scrollTo(0, 0));
-  }
-});
