@@ -516,3 +516,9 @@ body::before {
   border-radius: 14px;
   overflow: hidden;
 }
+
+/* Match the video card frame corners to the rounded thumbnail. */
+#latest-video-grid .video-card {
+  border-radius: 14px;
+  overflow: hidden;
+}
