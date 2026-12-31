@@ -522,3 +522,58 @@ body::before {
   border-radius: 14px;
   overflow: hidden;
 }
+
+/* Compact top identity and social links */
+.social-top {
+  padding: clamp(42px, 7vw, 82px) clamp(24px, 5vw, 64px) 48px;
+  color: #f2f4f7;
+  background: #10243b;
+}
+.social-top-inner {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+}
+.social-top h1 {
+  margin: 0 0 clamp(30px, 5vw, 54px);
+  color: #f2f4f7;
+  font-family: var(--serif);
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 500;
+  line-height: .98;
+  letter-spacing: .015em;
+}
+.social-top-links {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(198,165,104,.35);
+}
+.social-top-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 17px 2px;
+  color: #f2f4f7;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(198,165,104,.35);
+  transition: color .2s, padding .2s;
+}
+.social-top-links a:hover {
+  padding-left: 9px;
+  color: #c6a568;
+}
+.social-top-links a span {
+  font-size: 15px;
+  letter-spacing: .08em;
+}
+.social-top-links a strong {
+  color: #c6a568;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .08em;
+}
+.social-top-links a strong b {
+  margin-left: 12px;
+  font-weight: 400;
+}
