@@ -86,8 +86,12 @@ button { font: inherit; }
 .contact-links a:hover { background: rgba(255,255,255,.12); }
 .footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 28px clamp(24px, 6vw, 92px); color: #8794a2; background: #172b40; font-size: 9px; letter-spacing: .12em; }
 .footer strong { color: white; letter-spacing: .16em; }
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease,transform .7s ease; }
-.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.reveal,
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
 @media (max-width: 900px) {
   .hero { min-height: 610px; grid-template-columns: 1fr .8fr; padding-left: 7vw; padding-right: 7vw; }
   .hero-art { transform: scale(.82); }
