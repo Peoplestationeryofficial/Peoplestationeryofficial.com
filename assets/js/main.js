@@ -102,8 +102,12 @@ if (horizontalGrid && verticalGrid) {
         return card;
       };
 
-      const horizontal = videos.filter((video) => video.format !== "vertical");
-      const vertical = videos.filter((video) => video.format === "vertical");
+      const isShorts = (video) =>
+        String(video.url || "").includes("/shorts/") ||
+        String(video.webpageUrl || "").includes("/shorts/") ||
+        String(video.link || "").includes("/shorts/");
+      const horizontal = videos.filter((video) => !isShorts(video));
+      const vertical = videos.filter(isShorts);
       horizontalGrid.replaceChildren(...horizontal.slice(0, 4).map((video) => createCard(video, "horizontal")));
       verticalGrid.replaceChildren(...vertical.slice(0, 4).map((video) => createCard(video, "vertical")));
 
