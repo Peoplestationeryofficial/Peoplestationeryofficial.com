@@ -32,5 +32,46 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }
 
-// 動画データはチャンネルIDと取得方法を確定後、ここに接続する。
-// 先にダミーの動画やサムネイルを表示しない設計。
+// GitHub Actions が定期取得する data/videos.json から最新4本を表示する。
+const videoGrid = document.querySelector("#video-grid");
+if (videoGrid) {
+  fetch("data/videos.json", { cache: "no-store" })
+    .then((response) => {
+      if (!response.ok) throw new Error("動画データを取得できませんでした");
+      return response.json();
+    })
+    .then((videos) => {
+      if (!Array.isArray(videos) || videos.length === 0) {
+        throw new Error("動画データがまだありません");
+      }
+      videoGrid.replaceChildren(...videos.slice(0, 4).map((video) => {
+        const card = document.createElement("a");
+        card.className = "video-card";
+        card.href = video.url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+        const image = document.createElement("img");
+        image.className = "video-thumbnail";
+        image.src = video.thumbnail;
+        image.alt = "";
+        image.loading = "lazy";
+        const body = document.createElement("div");
+        body.className = "video-card-body";
+        const title = document.createElement("strong");
+        title.className = "video-title";
+        title.textContent = video.title;
+        const date = document.createElement("time");
+        date.className = "video-date";
+        date.dateTime = video.published;
+        date.textContent = new Date(video.published).toLocaleDateString("ja-JP", {
+          year: "numeric", month: "numeric", day: "numeric"
+        });
+        body.append(title, date);
+        card.append(image, body);
+        return card;
+      }));
+    })
+    .catch(() => {
+      videoGrid.innerHTML = '<div class="video-status"><strong>動画情報を準備中です。</strong>時間をおいて再度ご確認ください。</div>';
+    });
+}
