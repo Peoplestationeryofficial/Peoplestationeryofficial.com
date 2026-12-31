@@ -3,76 +3,27 @@ name: Update latest YouTube videos
 on:
   workflow_dispatch:
 
+# Prevent overlapping updates from the external cron and manual runs.
+concurrency:
+  group: youtube-video-feed
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
 jobs:
   update-videos:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Update video feed
-        run: |
-          python - <<'PY'
-          import json
-          import time
-          import urllib.error
-          import urllib.request
-          import xml.etree.ElementTree as ET
-          from pathlib import Path
 
-          channel_id = "UCkH47sautiumhqAx98VlOiQ"
-          feed_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
-          request = urllib.request.Request(
-              feed_url,
-              headers={
-                  "User-Agent": "Mozilla/5.0 (compatible; PEOPLE-STATIONERY-Site/1.0)",
-                  "Accept": "application/atom+xml,application/xml,text/xml,*/*",
-              },
-          )
+      - name: Refresh video feed from YouTube Data API
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/update_videos.py
 
-          # YouTube RSS may temporarily return 503. Retry with increasing delays.
-          for attempt in range(5):
-              try:
-                  with urllib.request.urlopen(request, timeout=30) as response:
-                      root = ET.fromstring(response.read())
-                  break
-              except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as error:
-                  if attempt == 4:
-                      raise
-                  delay = 5 * (attempt + 1)
-                  print(f"Feed request failed ({error}); retrying in {delay}s...")
-                  time.sleep(delay)
-
-          ns = {
-              "atom": "http://www.w3.org/2005/Atom",
-              "yt": "http://www.youtube.com/xml/schemas/2015",
-          }
-          videos = []
-          for entry in root.findall("atom:entry", ns)[:4]:
-              video_id = entry.findtext("yt:videoId", default="", namespaces=ns)
-              title = entry.findtext("atom:title", default="動画", namespaces=ns)
-              published = entry.findtext("atom:published", default="", namespaces=ns)
-              if not video_id:
-                  continue
-              videos.append({
-                  "id": video_id,
-                  "title": title,
-                  "published": published,
-                  "url": f"https://www.youtube.com/watch?v={video_id}",
-                  "thumbnail": f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg",
-              })
-
-          if not videos:
-              raise RuntimeError("YouTube RSS returned no video entries; keeping the existing feed.")
-
-          Path("data/videos.json").write_text(
-              json.dumps(videos, ensure_ascii=False, indent=2) + "\n",
-              encoding="utf-8"
-          )
-          print(f"Updated {len(videos)} videos")
-          PY
       - name: Commit updated feed
         run: |
           if git diff --quiet -- data/videos.json; then
