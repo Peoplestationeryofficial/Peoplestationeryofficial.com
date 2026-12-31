@@ -89,10 +89,19 @@ if (latestVideoGrid) {
         return card;
       };
 
-      const latest = [...videos].sort((a, b) =>
-        new Date(b.published).getTime() - new Date(a.published).getTime()
-      );
-      latestVideoGrid.replaceChildren(...latest.slice(0, 4).map(createCard));
+      const latestShorts = [...videos]
+        .filter((video) => String(video.url || "").includes("/shorts/"))
+        .sort((a, b) =>
+          new Date(b.published).getTime() - new Date(a.published).getTime()
+        )
+        .slice(0, 4);
+
+      if (latestShorts.length === 0) {
+        latestVideoGrid.innerHTML = '<div class="video-status"><strong>Shortsを準備中です。</strong>Shortsの動画データが追加されると、ここに表示されます。</div>';
+        return;
+      }
+
+      latestVideoGrid.replaceChildren(...latestShorts.map(createCard));
     })
     .catch(() => {
       latestVideoGrid.innerHTML = '<div class="video-status"><strong>動画情報を準備中です。</strong>時間をおいて再度ご確認ください。</div>';
