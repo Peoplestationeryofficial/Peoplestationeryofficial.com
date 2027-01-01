@@ -504,42 +504,43 @@ body::before {
   border-radius: 99px;
 }
 
-/* Wider horizontal display frames; keep each Shorts thumbnail at its compact size. */
+/* One shared horizontal shelf: individual Shorts have no outer card frame. */
 #latest-video-grid {
   width: 100%;
   max-width: none;
-  gap: 18px;
+  gap: 22px;
+  padding: 0 0 12px;
 }
 #latest-video-grid .video-card {
-  flex: 0 0 calc(100% - 52px);
-  width: calc(100% - 52px);
+  flex: 0 0 190px;
+  width: 190px;
+  min-width: 190px;
   align-items: center;
   justify-content: flex-start;
-  padding: 14px;
-  background: #1a3551;
-  border: 1px solid rgba(198,165,104,.3);
-  border-radius: 14px;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#latest-video-grid .video-card:hover {
+  transform: none;
+  box-shadow: none;
 }
 #latest-video-grid .video-card .video-thumbnail {
-  width: 40%;
+  width: 100%;
   max-width: 180px;
   aspect-ratio: 9 / 16 !important;
   margin: 0 auto;
-  border-radius: 10px;
+  border: 1px solid rgba(198,165,104,.3);
+  border-radius: 12px;
+  overflow: hidden;
 }
 #latest-video-grid .video-card .video-card-body {
   width: 100%;
   padding: 12px 2px 2px;
-}
-#latest-video-grid .video-card .video-thumbnail {
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-/* Match the video card frame corners to the rounded thumbnail. */
-#latest-video-grid .video-card {
-  border-radius: 14px;
-  overflow: hidden;
+  background: transparent;
 }
 
 /* Compact top identity and social links */
