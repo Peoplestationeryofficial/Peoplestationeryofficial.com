@@ -902,8 +902,8 @@ body > * {
 #youtube,
 .youtube-section {
   box-sizing: border-box;
-  width: calc(100% + 16vw);
-  margin: 18px -8vw;
+  width: calc(100% + 11vw);
+  margin: 18px -5.5vw;
   padding: 72px clamp(24px, 5vw, 64px);
   border: 0;
   border-radius: 0;
