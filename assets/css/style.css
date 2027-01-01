@@ -1063,3 +1063,9 @@ body::before {
   white-space: nowrap;
   font-size: clamp(20px, 4.8vw, 56px);
 }
+
+
+/* Raise the one-line brand wordmark slightly within the top panel. */
+.social-wordmark {
+  transform: translateY(-20px);
+}
