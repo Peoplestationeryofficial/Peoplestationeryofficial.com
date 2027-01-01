@@ -1056,3 +1056,10 @@ body::before {
     transform: translateX(-6px);
   }
 }
+
+
+/* Keep the people stationery wordmark on one line at the top. */
+.social-wordmark {
+  white-space: nowrap;
+  font-size: clamp(20px, 4.8vw, 56px);
+}
