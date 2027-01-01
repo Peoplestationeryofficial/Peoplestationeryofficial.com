@@ -923,3 +923,9 @@ body::before {
 body {
   background: transparent;
 }
+
+
+/* Keep the 03 / COLLECTION panel opaque inside its frame */
+#collection {
+  background: #10243b;
+}
