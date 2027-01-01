@@ -178,7 +178,7 @@ button { font: inherit; }
 }
 
 
-/* Navy canvas with a gold square-dot geometric field outside the centered site */
+/* Navy canvas and gold dot layer, kept behind the framed content. */
 :root {
   --ink: #f2f4f7;
   --muted: #bdc8d5;
@@ -190,22 +190,28 @@ button { font: inherit; }
   --paper: #10243b;
   --white: #172f49;
 }
-html { background: #0b1d32; }
+html {
+  min-height: 100%;
+  background: #0b1d32;
+}
 body {
   position: relative;
-  z-index: 0;
   color: #f2f4f7;
   background: transparent;
 }
 body::before {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   background-color: #0b1d32;
   background-image: radial-gradient(circle, rgba(198,165,104,.82) 1.35px, transparent 1.6px);
   background-size: 24px 24px;
+}
+body > * {
+  position: relative;
+  z-index: 1;
 }
 .hero,
 .profile,
@@ -314,20 +320,7 @@ body::before {
 }
 
 
-/* Keep the gold dot field in the outer gutters, not inside the page column */
-html {
-  min-height: 100%;
-  background-color: #0b1d32;
-  background-image: radial-gradient(circle, rgba(198,165,104,.82) 1.35px, transparent 1.6px);
-  background-size: 24px 24px;
-  background-attachment: scroll;
-}
-body {
-  background: #10243b;
-}
-body::before {
-  content: none;
-}
+/* The viewport-wide dot layer is supplied by body::before. */
 
 
 
@@ -910,6 +903,7 @@ body::before {
   width: auto;
   border: 1px solid rgba(198, 165, 104, .42);
   border-radius: 18px;
+  background: #10243b;
   box-shadow: 0 10px 28px rgba(0, 0, 0, .12);
 }
 .social-top.site-frame {
