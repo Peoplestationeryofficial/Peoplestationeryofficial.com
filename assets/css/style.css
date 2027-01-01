@@ -504,15 +504,32 @@ body::before {
   border-radius: 99px;
 }
 
-/* Let the video display rail use the full frame width without enlarging Shorts cards. */
+/* Wider horizontal display frames; keep each Shorts thumbnail at its compact size. */
 #latest-video-grid {
   width: 100%;
   max-width: none;
   gap: 18px;
 }
 #latest-video-grid .video-card {
-  flex: 0 0 calc((100% - 36px) / 3.4);
-  width: calc((100% - 36px) / 3.4);
+  flex: 0 0 72%;
+  width: 72%;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 14px;
+  background: #1a3551;
+  border: 1px solid rgba(198,165,104,.3);
+  border-radius: 14px;
+}
+#latest-video-grid .video-card .video-thumbnail {
+  width: 40%;
+  max-width: 180px;
+  aspect-ratio: 9 / 16 !important;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+#latest-video-grid .video-card .video-card-body {
+  width: 100%;
+  padding: 12px 2px 2px;
 }
 #latest-video-grid .video-card .video-thumbnail {
   border-radius: 14px;
