@@ -84,8 +84,16 @@ if (latestVideoGrid) {
           };
         }
 
-        // 全動画をサムネイル画像だけで表示し、タイトル・投稿日は一時的に表示しない。
-        card.append(image);
+        // サムネイルの下に動画タイトルを表示する。
+        const body = document.createElement("div");
+        body.className = "video-card-body";
+
+        const title = document.createElement("span");
+        title.className = "video-title";
+        title.textContent = video.title || "タイトル未設定";
+
+        body.append(title);
+        card.append(image, body);
         return card;
       };
 
