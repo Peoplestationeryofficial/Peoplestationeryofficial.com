@@ -508,9 +508,10 @@ body::before {
 #latest-video-grid {
   gap: 18px;
 }
+/* Show a small preview of the next video at the right edge of the rail. */
 #latest-video-grid .video-card {
-  flex: 0 0 calc((100% - 54px) / 4);
-  width: calc((100% - 54px) / 4);
+  flex: 0 0 calc((100% - 36px) / 3.4);
+  width: calc((100% - 36px) / 3.4);
 }
 #latest-video-grid .video-card .video-thumbnail {
   border-radius: 14px;
