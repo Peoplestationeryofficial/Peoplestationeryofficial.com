@@ -776,3 +776,11 @@ body::before {
   margin-left: 0;
   margin-right: auto;
 }
+
+
+/* Creator role: white text without the divider */
+.social-profile-copy p {
+  color: #f2f4f7;
+  border-top: 0;
+  padding-top: 0;
+}
