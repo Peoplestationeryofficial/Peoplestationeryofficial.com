@@ -1069,3 +1069,9 @@ body::before {
 .social-wordmark {
   transform: translateY(-20px);
 }
+
+
+/* Reduce the top people stationery wordmark to about half its previous size. */
+.social-wordmark {
+  font-size: clamp(10px, 2.4vw, 28px);
+}
