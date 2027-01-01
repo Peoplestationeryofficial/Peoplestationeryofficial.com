@@ -745,3 +745,20 @@ body::before {
     font-size: clamp(3px, .83vw, 4px);
   }
 }
+
+
+/* Short creator description below the compact profile identity */
+.social-profile-description {
+  margin: 16px 0 0;
+  color: #bdc8d5;
+  font-size: clamp(10px, 1.05vw, 13px);
+  line-height: 1.9;
+  letter-spacing: .025em;
+}
+@media (max-width: 650px) {
+  .social-profile-description {
+    margin-top: 12px;
+    font-size: 10px;
+    line-height: 1.8;
+  }
+}
