@@ -1010,3 +1010,19 @@ body::before {
   white-space: normal;
   overflow-wrap: break-word;
 }
+
+/* Keep the creator name on one line by widening and shifting the profile row left. */
+.social-profile {
+  width: calc(100% + 48px);
+  transform: translateX(-24px);
+}
+.social-profile-copy h2 {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+@media (max-width: 650px) {
+  .social-profile {
+    width: calc(100% + 24px);
+    transform: translateX(-12px);
+  }
+}
