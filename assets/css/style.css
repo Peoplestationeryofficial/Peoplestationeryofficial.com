@@ -977,3 +977,25 @@ body {
 #collection {
   background: #10243b;
 }
+
+/* Extend the gold dot pattern across the full viewport, including both outer sides. */
+html {
+  position: relative;
+}
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #0b1d32;
+  background-image: radial-gradient(circle, rgba(198,165,104,.82) 1.35px, transparent 1.6px);
+  background-size: 24px 24px;
+}
+body {
+  position: relative;
+  z-index: 1;
+}
+body::before {
+  display: none;
+}
