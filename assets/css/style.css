@@ -591,3 +591,23 @@ body::before {
 .social-top-row > a b {
   font-weight: 400;
 }
+
+
+/* Social account names below each platform label */
+.social-top-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.social-top-label > span {
+  color: #f2f4f7;
+  font-size: 15px;
+  letter-spacing: .08em;
+}
+.social-top-label > small {
+  color: #c6a568;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: .035em;
+}
