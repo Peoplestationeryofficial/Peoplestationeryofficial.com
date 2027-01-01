@@ -879,3 +879,41 @@ body::before {
     transform: translateX(-12px);
   }
 }
+
+
+/* Five independently framed homepage panels */
+.site-frame {
+  box-sizing: border-box;
+  margin: 18px clamp(12px, 2.2vw, 28px);
+  width: auto;
+  border: 1px solid rgba(198, 165, 104, .42);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .12);
+}
+.social-top.site-frame {
+  padding: clamp(42px, 7vw, 82px) clamp(24px, 5vw, 64px) 48px;
+}
+.social-links-panel {
+  padding: 24px clamp(24px, 5vw, 64px);
+  background: #142b44;
+}
+.social-links-panel .social-top-links {
+  max-width: 920px;
+  margin: 0 auto;
+}
+.section.site-frame {
+  padding: 72px clamp(24px, 5vw, 64px);
+}
+@media (max-width: 650px) {
+  .site-frame {
+    margin: 12px 10px;
+    border-radius: 14px;
+  }
+  .social-links-panel {
+    padding: 18px 20px;
+  }
+  .section.site-frame {
+    padding: 48px 20px;
+  }
+}
