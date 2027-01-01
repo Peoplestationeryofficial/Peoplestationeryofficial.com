@@ -868,3 +868,14 @@ body::before {
   flex: 0 1 auto;
   text-align: left;
 }
+
+
+/* Nudge the creator profile farther left without moving the centered description */
+.social-profile {
+  transform: translateX(clamp(-24px, -2.5vw, -12px));
+}
+@media (max-width: 650px) {
+  .social-profile {
+    transform: translateX(-12px);
+  }
+}
