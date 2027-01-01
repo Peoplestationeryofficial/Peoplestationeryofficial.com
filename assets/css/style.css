@@ -784,3 +784,25 @@ body::before {
   border-top: 0;
   padding-top: 0;
 }
+
+
+/* Slightly enlarge the compact creator profile */
+.social-profile {
+  gap: clamp(7px, 1.2vw, 15px);
+}
+.social-profile-image {
+  flex-basis: clamp(37px, 4.8vw, 60px);
+  width: clamp(37px, 4.8vw, 60px);
+}
+.social-profile-copy h2 {
+  font-size: clamp(9.5px, 1.52vw, 18px);
+}
+.social-profile-copy p {
+  font-size: clamp(4px, .52vw, 6px);
+}
+@media (max-width: 650px) {
+  .social-profile { gap: 6px; }
+  .social-profile-image { flex-basis: 37px; width: 37px; }
+  .social-profile-copy h2 { font-size: clamp(8.8px, 2.6vw, 12.8px); }
+  .social-profile-copy p { font-size: clamp(3.6px, 1vw, 4.8px); }
+}
