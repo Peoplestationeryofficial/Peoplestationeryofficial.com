@@ -511,8 +511,8 @@ body::before {
   gap: 18px;
 }
 #latest-video-grid .video-card {
-  flex: 0 0 72%;
-  width: 72%;
+  flex: 0 0 calc(100% - 52px);
+  width: calc(100% - 52px);
   align-items: center;
   justify-content: flex-start;
   padding: 14px;
