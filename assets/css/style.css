@@ -898,7 +898,8 @@ body > * {
 }
 
 
-/* YouTube section sits outside the framed panels. */
+/* YouTube section sits directly on the page background, without a panel. */
+#youtube,
 .youtube-section {
   box-sizing: border-box;
   margin: 18px clamp(12px, 2.2vw, 28px);
