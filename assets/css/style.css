@@ -828,3 +828,25 @@ body::before {
   .social-profile-copy h2 { font-size: clamp(11px, 3.2vw, 15.5px); }
   .social-profile-copy p { font-size: clamp(4.6px, 1.25vw, 5.8px); }
 }
+
+
+/* Enlarge the creator profile one more measured step */
+.social-profile {
+  gap: clamp(11px, 1.8vw, 23px);
+}
+.social-profile-image {
+  flex-basis: clamp(56px, 7.2vw, 86px);
+  width: clamp(56px, 7.2vw, 86px);
+}
+.social-profile-copy h2 {
+  font-size: clamp(14px, 2.25vw, 26px);
+}
+.social-profile-copy p {
+  font-size: clamp(6px, .82vw, 9.5px);
+}
+@media (max-width: 650px) {
+  .social-profile { gap: 10px; }
+  .social-profile-image { flex-basis: 56px; width: 56px; }
+  .social-profile-copy h2 { font-size: clamp(13px, 3.8vw, 18px); }
+  .social-profile-copy p { font-size: clamp(5.5px, 1.5vw, 7px); }
+}
