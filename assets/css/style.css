@@ -764,10 +764,9 @@ body::before {
 }
 
 
-/* Keep the creator description aligned to the left edge of the profile block */
+/* Restore the creator description alignment */
 .social-profile-description {
-  width: 100%;
-  text-align: left;
+  text-align: center;
 }
 
 
