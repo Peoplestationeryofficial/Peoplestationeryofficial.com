@@ -500,7 +500,6 @@ body > * {
   gap: 14px;
   padding: 0 calc((100% - (4 * ((100% - 56px) / 3.8) + 42px)) / 2) 12px;
   scroll-snap-type: x mandatory;
-  scroll-snap-type: none;
 }
 #latest-video-grid .video-card {
   flex: 0 0 calc((100% - 56px) / 3.8);
@@ -513,7 +512,13 @@ body > * {
   border: 0;
   border-radius: 0;
   box-shadow: none;
+  scroll-snap-align: center;
+}
+#latest-video-grid .video-card:first-child {
   scroll-snap-align: start;
+}
+#latest-video-grid .video-card:last-child {
+  scroll-snap-align: end;
 }
 #latest-video-grid .video-card:hover {
   transform: none;
