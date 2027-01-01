@@ -504,17 +504,18 @@ body::before {
   border-radius: 99px;
 }
 
-/* One shared horizontal shelf: individual Shorts have no outer card frame. */
+/* Four centered Shorts with a partial neighboring video visible on both edges. */
 #latest-video-grid {
   width: 100%;
   max-width: none;
-  gap: 22px;
+  gap: 14px;
   padding: 0 0 12px;
+  scroll-snap-type: x mandatory;
 }
 #latest-video-grid .video-card {
-  flex: 0 0 190px;
-  width: 190px;
-  min-width: 190px;
+  flex: 0 0 calc((100% - 56px) / 5);
+  width: calc((100% - 56px) / 5);
+  min-width: 0;
   align-items: center;
   justify-content: flex-start;
   padding: 0;
@@ -523,14 +524,16 @@ body::before {
   border: 0;
   border-radius: 0;
   box-shadow: none;
+  scroll-snap-align: start;
 }
 #latest-video-grid .video-card:hover {
   transform: none;
   box-shadow: none;
 }
 #latest-video-grid .video-card .video-thumbnail {
+  display: block;
   width: 100%;
-  max-width: 180px;
+  max-width: none;
   aspect-ratio: 9 / 16 !important;
   margin: 0 auto;
   border: 1px solid rgba(198,165,104,.3);
@@ -541,6 +544,13 @@ body::before {
   width: 100%;
   padding: 12px 2px 2px;
   background: transparent;
+}
+@media (max-width: 650px) {
+  #latest-video-grid { gap: 9px; }
+  #latest-video-grid .video-card {
+    flex-basis: calc((100% - 36px) / 5);
+    width: calc((100% - 36px) / 5);
+  }
 }
 
 /* Compact top identity and social links */
