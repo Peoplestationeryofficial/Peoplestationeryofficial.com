@@ -917,3 +917,9 @@ body::before {
     padding: 48px 20px;
   }
 }
+
+
+/* Reveal the gold geometric dot pattern in the gaps around the framed panels */
+body {
+  background: transparent;
+}
