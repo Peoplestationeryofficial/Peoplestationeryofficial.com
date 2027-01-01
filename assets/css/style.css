@@ -717,3 +717,31 @@ body::before {
   .social-profile-copy h2 { font-size: clamp(22px, 6.5vw, 32px); }
   .social-profile-copy p { margin-top: 7px; padding-top: 7px; font-size: clamp(9px, 2.5vw, 12px); white-space: normal; }
 }
+
+
+/* Reduce the profile image and its accompanying text to one-third */
+.social-profile {
+  gap: clamp(6px, 1vw, 13px);
+}
+.social-profile-image {
+  flex-basis: clamp(31px, 4vw, 50px);
+  width: clamp(31px, 4vw, 50px);
+}
+.social-profile-copy h2 {
+  font-size: clamp(8px, 1.27vw, 15px);
+}
+.social-profile-copy p {
+  margin-top: 3px;
+  padding-top: 3px;
+  font-size: clamp(3.3px, .43vw, 5px);
+}
+@media (max-width: 650px) {
+  .social-profile { gap: 5px; }
+  .social-profile-image { flex-basis: 31px; width: 31px; }
+  .social-profile-copy h2 { font-size: clamp(7.3px, 2.17vw, 10.7px); }
+  .social-profile-copy p {
+    margin-top: 2.3px;
+    padding-top: 2.3px;
+    font-size: clamp(3px, .83vw, 4px);
+  }
+}
