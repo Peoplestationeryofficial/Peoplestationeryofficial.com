@@ -999,3 +999,14 @@ body {
 body::before {
   display: none;
 }
+
+/* Prevent the creator name from extending beyond the profile frame. */
+.social-profile-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.social-profile-copy h2 {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
