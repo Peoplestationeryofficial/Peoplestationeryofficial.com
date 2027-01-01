@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 608 608">
+<defs>
+ <radialGradient id="orb" cx="35%" cy="28%" r="78%"><stop stop-color="#314d78"/><stop offset=".42" stop-color="#76103e"/><stop offset=".76" stop-color="#071d36"/><stop offset="1" stop-color="#004e5c"/></radialGradient>
+ <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff4e9c" stop-opacity=".9"/><stop offset="1" stop-color="#d30058" stop-opacity=".55"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00e7f5" stop-opacity=".9"/><stop offset="1" stop-color="#0078ff" stop-opacity=".6"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#42f4c5" stop-opacity=".8"/><stop offset="1" stop-color="#00a88d" stop-opacity=".55"/></linearGradient>
+ <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dc70ff" stop-opacity=".8"/><stop offset="1" stop-color="#5c42bf" stop-opacity=".55"/></linearGradient>
+ <radialGradient id="shine"><stop stop-color="#fff"/><stop offset=".3" stop-color="#fff" stop-opacity=".96"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <clipPath id="clip"><circle cx="304" cy="304" r="300"/></clipPath>
+</defs>
+<g clip-path="url(#clip)"><circle cx="304" cy="304" r="300" fill="url(#orb)"/>
+ <path d="M300 300 C125 225 88 128 176 120 C260 112 335 218 300 300 C375 175 488 130 510 220 C535 320 395 360 300 300Z" fill="url(#pink)"/>
+ <path d="M300 300 C165 190 65 220 92 330 C120 445 240 470 300 300 C350 440 455 500 490 405 C530 300 410 270 300 300Z" fill="url(#cyan)"/>
+ <path d="M300 300 C410 215 530 250 540 310 C550 380 410 390 300 300 C380 430 350 530 275 500 C190 465 205 360 300 300Z" fill="url(#green)"/>
+ <path d="M300 300 C210 410 150 500 235 535 C325 570 360 430 300 300 C185 310 100 250 125 180 C155 105 270 170 300 300Z" fill="url(#violet)"/>
+ <circle cx="304" cy="304" r="138" fill="url(#shine)"/>
+</g></svg>
