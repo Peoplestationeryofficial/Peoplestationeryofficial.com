@@ -109,7 +109,8 @@ if (latestVideoGrid) {
         if (!firstCard) return;
         const styles = getComputedStyle(latestVideoGrid);
         const gap = parseFloat(styles.columnGap || styles.gap) || 0;
-        latestVideoGrid.scrollLeft = (firstCard.getBoundingClientRect().width + gap) / 2;
+        const paddingLeft = parseFloat(styles.paddingLeft) || 0;
+        latestVideoGrid.scrollLeft = paddingLeft + (firstCard.getBoundingClientRect().width + gap) / 2;
       });
     })
     .catch(() => {
