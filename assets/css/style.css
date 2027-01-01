@@ -762,3 +762,10 @@ body::before {
     line-height: 1.8;
   }
 }
+
+
+/* Keep the creator description aligned to the left edge of the profile block */
+.social-profile-description {
+  width: 100%;
+  text-align: left;
+}
