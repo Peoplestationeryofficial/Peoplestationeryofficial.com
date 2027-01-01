@@ -1026,3 +1026,22 @@ body::before {
     transform: translateX(-12px);
   }
 }
+
+
+/* Move the creator profile close to the left inner edge of its frame. */
+.social-profile {
+  width: calc(100% + 96px);
+  transform: translateX(-48px);
+}
+@media (min-width: 651px) and (max-width: 900px) {
+  .social-profile {
+    width: calc(100% + 80px);
+    transform: translateX(-40px);
+  }
+}
+@media (max-width: 650px) {
+  .social-profile {
+    width: calc(100% + 40px);
+    transform: translateX(-20px);
+  }
+}
