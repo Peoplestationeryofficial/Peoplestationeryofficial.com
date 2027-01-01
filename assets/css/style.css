@@ -1045,3 +1045,14 @@ body::before {
     transform: translateX(-20px);
   }
 }
+
+
+/* Nudge the creator description slightly left, independently of the profile row. */
+.social-profile-description {
+  transform: translateX(-12px);
+}
+@media (max-width: 650px) {
+  .social-profile-description {
+    transform: translateX(-6px);
+  }
+}
