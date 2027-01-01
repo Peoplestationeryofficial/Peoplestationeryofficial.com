@@ -102,6 +102,15 @@ if (latestVideoGrid) {
       }
 
       latestVideoGrid.replaceChildren(...latestShorts.map(createCard));
+      // Start half a card into the rail: four complete Shorts sit in the center,
+      // with a neighboring thumbnail peeking in from each edge.
+      requestAnimationFrame(() => {
+        const firstCard = latestVideoGrid.querySelector(".video-card");
+        if (!firstCard) return;
+        const styles = getComputedStyle(latestVideoGrid);
+        const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+        latestVideoGrid.scrollLeft = (firstCard.getBoundingClientRect().width + gap) / 2;
+      });
     })
     .catch(() => {
       latestVideoGrid.innerHTML = '<div class="video-status"><strong>動画情報を準備中です。</strong>時間をおいて再度ご確認ください。</div>';
