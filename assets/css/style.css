@@ -500,6 +500,7 @@ body > * {
   gap: 14px;
   padding: 0 calc((100% - (4 * ((100% - 56px) / 4.65) + 42px)) / 2) 12px;
   scroll-snap-type: x mandatory;
+  scroll-snap-type: none;
 }
 #latest-video-grid .video-card {
   flex: 0 0 calc((100% - 56px) / 4.65);
