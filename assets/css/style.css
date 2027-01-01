@@ -504,14 +504,15 @@ body::before {
   border-radius: 99px;
 }
 
-/* Smaller Shorts cards: four fit across the horizontal rail, with rounded thumbnails. */
+/* Let the video display rail use the full frame width without enlarging Shorts cards. */
 #latest-video-grid {
+  width: 100%;
+  max-width: none;
   gap: 18px;
 }
-/* Shorts fill the available frame width while hinting at the next video. */
 #latest-video-grid .video-card {
-  flex: 0 0 calc(100% - 48px);
-  width: calc(100% - 48px);
+  flex: 0 0 calc((100% - 36px) / 3.4);
+  width: calc((100% - 36px) / 3.4);
 }
 #latest-video-grid .video-card .video-thumbnail {
   border-radius: 14px;
