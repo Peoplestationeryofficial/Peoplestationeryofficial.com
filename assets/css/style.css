@@ -1071,7 +1071,7 @@ body::before {
 }
 
 
-/* Reduce the top people stationery wordmark to about half its previous size. */
-.social-wordmark {
-  font-size: clamp(10px, 2.4vw, 28px);
+/* Set the top brand wordmark to half of its original responsive scale. */
+#home .social-wordmark {
+  font-size: clamp(10px, 2.4vw, 28px) !important;
 }
