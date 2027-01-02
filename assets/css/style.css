@@ -1075,3 +1075,9 @@ body::before {
 #home .social-wordmark {
   font-size: clamp(10px, 2.4vw, 28px) !important;
 }
+
+
+/* Move the top brand wordmark another 20px upward. */
+#home .social-wordmark {
+  transform: translateY(-40px);
+}
