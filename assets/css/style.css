@@ -1087,3 +1087,9 @@ body::before {
 #home .social-wordmark {
   transform: translateY(-50px);
 }
+
+
+/* Move the top brand wordmark up by the next 10px increment. */
+#home .social-wordmark {
+  transform: translateY(-60px);
+}
