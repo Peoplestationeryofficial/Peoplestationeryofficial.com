@@ -1093,3 +1093,9 @@ body::before {
 #home .social-wordmark {
   transform: translateY(-60px);
 }
+
+
+/* Nudge the top brand wordmark 10px to the left. */
+#home .social-wordmark {
+  transform: translate(-10px, -60px);
+}
